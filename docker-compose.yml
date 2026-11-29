@@ -32,5 +32,15 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Temporal445566*}
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
 
+  frontend:
+    build:
+      context: ./tienda_react/ecommerce-frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
 volumes:
   db_data:
