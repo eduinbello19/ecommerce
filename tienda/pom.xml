@@ -16,7 +16,7 @@
     <groupId>com.ecommerce</groupId>
     <artifactId>tienda</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>war</packaging>
+    <packaging>jar</packaging>
 
     <name>tienda</name>
     <description>Proyecto Ecommerce</description>
@@ -53,12 +53,7 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Tomcat externo -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-            <scope>provided</scope>
-        </dependency>
+        <!-- Tomcat embebido (incluido por spring-boot-starter-webmvc) -->
 
         <!-- Pruebas JPA -->
         <dependency>
@@ -85,15 +80,6 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-
-            <!-- Generación del archivo WAR -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <configuration>
-                    <failOnMissingWebXml>false</failOnMissingWebXml>
-                </configuration>
             </plugin>
 
         </plugins>
