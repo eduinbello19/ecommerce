@@ -12,9 +12,9 @@ FROM eclipse-temurin:25-jre-noble
 WORKDIR /app
 
 RUN useradd -r -u 1001 appuser
-COPY --from=build /app/target/tienda.jar /app/tienda.jar
-RUN chown appuser:appuser /app/tienda.jar
+COPY --from=build /app/target/tienda.war /app/tienda.war
+RUN chown appuser:appuser /app/tienda.war
 USER appuser
 
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/tienda.jar"]
+ENTRYPOINT ["java", "-jar", "/app/tienda.war"]
